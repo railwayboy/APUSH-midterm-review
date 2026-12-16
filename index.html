@@ -187,124 +187,6 @@ map1820=mapImg(
 
 /* Supporting Historical Diagrams */
 const colTriangle=sv(460,235,
-  `<rect x="130" y="126" width="108" height="24" rx="6" fill="rgba(20,25,22,.72)"/><text x="184" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFDF9">1 · Oregon (1846)</text>`+
-  `<rect x="284" y="132" width="136" height="24" rx="6" fill="rgba(26,18,34,.72)"/><text x="352" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFDF9">2 · Louisiana (1803)</text>`+
-  `<rect x="158" y="196" width="154" height="24" rx="6" fill="rgba(36,16,12,.72)"/><text x="235" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFDF9">3 · Mexican Cession (1848)</text>`+
-  `<rect x="372" y="214" width="102" height="24" rx="6" fill="rgba(38,25,6,.75)"/><text x="423" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFDF9">4 · Texas (1845)</text>`+
-  `<text x="515" y="210" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4A4238">Original U.S.</text><text x="515" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#5A4F45">&amp; 1783 Cession</text>`+
-  /* Ocean Labels & Compass Rose */
-  `<text x="36" y="396" font-size="12" font-weight="700" fill="#3B6278" letter-spacing=".06em">PACIFIC OCEAN</text>`+
-  `<text x="572" y="396" font-size="12" font-weight="700" fill="#3B6278" letter-spacing=".06em">ATLANTIC OCEAN</text>`+
-  `<g transform="translate(674,118)"><circle cx="0" cy="0" r="20" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/><path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#8C3B2B"/><path d="M-14 0 L0 -4 L14 0 L0 4 Z" fill="var(--ink2)"/><text x="0" y="-23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">N</text></g>`+
-  /* Bottom Legend Bar */
-  `<g transform="translate(28,422)">`+
-    `<rect x="0" y="0" width="12" height="12" rx="3" fill="#2E5E3E"/><text x="17" y="10" font-size="11" font-weight="600" fill="var(--ink2)">Oregon Treaty</text>`+
-    `<rect x="115" y="0" width="12" height="12" rx="3" fill="#5C3A78"/><text x="132" y="10" font-size="11" font-weight="600" fill="var(--ink2)">Louisiana Purchase</text>`+
-    `<rect x="255" y="0" width="12" height="12" rx="3" fill="#8C3B2B"/><text x="272" y="10" font-size="11" font-weight="600" fill="var(--ink2)">Treaty of Guadalupe Hidalgo</text>`+
-    `<rect x="445" y="0" width="12" height="12" rx="3" fill="#9C6615"/><text x="462" y="10" font-size="11" font-weight="600" fill="var(--ink2)">Texas Annexation</text>`+
-  `</g>`
-),
-
-mapCol=sv(740,450,
-  `<defs>`+
-    `<linearGradient id="seaGrad2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#EAE3D2" stop-opacity=".35"/><stop offset="65%" stop-color="#DCE8EE" stop-opacity=".4"/><stop offset="100%" stop-color="#C2D8E6" stop-opacity=".55"/></linearGradient>`+
-  `</defs>`+
-  `<rect x="6" y="6" width="728" height="438" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
-  `<rect x="18" y="82" width="704" height="320" rx="10" fill="url(#seaGrad2)" stroke="var(--line)" stroke-width="1"/>`+
-  `<text class="map-title" x="28" y="40" font-size="21" font-weight="700">Eastern North America &amp; the Proclamation Line of 1763</text>`+
-  `<text x="28" y="62" font-size="12.5" fill="var(--ink2)">British Atlantic colonies, the Appalachian barrier, and interior Indigenous/French lands</text>`+
-  /* Interior Continent Mass */
-  `<path d="M120 92 L410 86 L451 75 487 84 516 101 545 111 571 130 590 155 608 174 622 203 609 222 601 245 581 260 572 285 551 301 536 326 510 342 482 350 460 370 433 361 419 341 399 330 382 305 362 286 350 258 342 231 351 205 365 181 376 153 392 126 L120 126 Z" fill="#EAE3D2" stroke="#5A4F45" stroke-width="2.2"/>`+
-  /* British Coastal Colonies Highlight */
-  `<path d="M410 86 L451 75 487 84 516 101 545 111 571 130 590 155 608 174 622 203 609 222 601 245 581 260 572 285 551 301 536 326 510 342 482 350 460 370 433 361 467 337 439 284 413 229 410 173 390 109 Z" fill="#2E5E3E" opacity=".24"/>`+
-  /* Ohio & Mississippi River Systems */
-  `<path d="M235 120 Q230 220 245 355" fill="none" stroke="#1F4E68" stroke-width="2.4"/>`+
-  `<path d="M398 165 Q325 195 238 228" fill="none" stroke="#1F4E68" stroke-width="2.2"/>`+
-  `<text x="275" y="198" font-size="11.5" font-weight="700" fill="#1F4E68" transform="rotate(-20 275 198)">Ohio River</text>`+
-  `<text x="218" y="280" font-size="11.5" font-weight="700" fill="#1F4E68" transform="rotate(-84 218 280)">Mississippi River</text>`+
-  /* Proclamation Line of 1763 / Appalachian Crest */
-  `<path d="M390 109 Q408 141 410 173 Q420 202 413 229 Q421 258 439 284 Q450 310 467 337" fill="none" stroke="#8C3B2B" stroke-width="7" stroke-linecap="round"/>`+
-  `<path d="M390 109 Q408 141 410 173 Q420 202 413 229 Q421 258 439 284 Q450 310 467 337" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-dasharray="5 6"/>`+
-  /* Callouts & Regional Labels */
-  `<rect x="466" y="124" width="128" height="42" rx="8" fill="var(--card)" stroke="#2E5E3E" stroke-width="1.6"/>`+
-  `<text x="530" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#2E5E3E">13 British Colonies</text>`+
-  `<text x="530" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink2)">New England · Middle · South</text>`+
-  `<rect x="135" y="128" width="186" height="44" rx="8" fill="var(--card)" stroke="#5A4F45" stroke-width="1.5"/>`+
-  `<text x="228" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Interior Reserved Territory</text>`+
-  `<text x="228" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink2)">Former French claims / Native lands</text>`+
-  `<rect x="292" y="256" width="126" height="36" rx="7" fill="#8C3B2B"/>`+
-  `<text x="355" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFDF9">Line X · Proc. of 1763</text>`+
-  `<text x="355" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#F7F3EA">(Appalachian Crest)</text>`+
-  `<text x="635" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#3B6278" letter-spacing=".06em">ATLANTIC</text><text x="635" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#3B6278" letter-spacing=".06em">OCEAN</text>`+
-  `<g transform="translate(678,118)"><circle cx="0" cy="0" r="20" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/><path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#8C3B2B"/><path d="M-14 0 L0 -4 L14 0 L0 4 Z" fill="var(--ink2)"/><text x="0" y="-23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">N</text></g>`+
-  `<text x="28" y="426" font-size="11.5" font-weight="600" fill="var(--ink2)">Parliament barred colonial settlement west of Line X after the French and Indian War to prevent frontier wars.</text>`
-),
-
-mapColumbian=sv(740,420,
-  `<defs>`+
-    `<linearGradient id="oceanAtl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE8EE" stop-opacity=".4"/><stop offset="100%" stop-color="#C6D9E4" stop-opacity=".22"/></linearGradient>`+
-  `</defs>`+
-  `<rect x="6" y="6" width="728" height="408" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
-  `<rect x="18" y="80" width="704" height="296" rx="10" fill="url(#oceanAtl)" stroke="var(--line)" stroke-width="1"/>`+
-  `<text class="map-title" x="28" y="40" font-size="21" font-weight="700">The Columbian Exchange (Post-1492)</text>`+
-  `<text x="28" y="62" font-size="12.5" fill="var(--ink2)">Biological and agricultural exchange between the Western and Eastern Hemispheres</text>`+
-  /* North & South America */
-  `<path d="M72 114 L126 94 172 102 198 128 212 156 196 184 176 208 164 238 140 256 118 238 104 208 82 182 66 148 Z" fill="#DCE8D8" stroke="#4D6E53" stroke-width="2.4"/>`+
-  `<path d="M144 256 L172 264 192 292 182 332 164 356 148 334 140 302 128 278 Z" fill="#DCE8D8" stroke="#4D6E53" stroke-width="2.4"/>`+
-  /* Europe & Africa */
-  `<path d="M472 106 L508 92 544 100 568 118 594 124 612 148 604 172 582 186 560 178 538 194 514 178 490 164 468 140 Z" fill="#E6DEC8" stroke="#6B5E4C" stroke-width="2.4"/>`+
-  `<path d="M512 194 L548 188 584 208 602 244 588 284 564 318 538 330 516 304 504 268 490 236 Z" fill="#E6DEC8" stroke="#6B5E4C" stroke-width="2.4"/>`+
-  /* Continent Labels */
-  `<text x="128" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#2E5E3E">AMERICAS</text>`+
-  `<text x="128" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#4D6E53">(New World)</text>`+
-  `<text x="538" y="144" text-anchor="middle" font-size="15" font-weight="800" fill="#4A4238">EUROPE</text>`+
-  `<text x="546" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#4A4238">AFRICA</text>`+
-  /* Directional Exchange Arrows */
-  `<path d="M216 138 C292 92 382 92 460 128" fill="none" stroke="#2E5E3E" stroke-width="4" stroke-linecap="round"/>`+
-  `<polygon points="468,131 450,120 453,136" fill="#2E5E3E"/>`+
-  `<path d="M466 218 C382 266 290 266 206 222" fill="none" stroke="#8C3B2B" stroke-width="4" stroke-linecap="round"/>`+
-  `<polygon points="198,218 216,214 212,230" fill="#8C3B2B"/>`+
-  /* Exchange Cargo Cards */
-  `<rect x="234" y="88" width="212" height="58" rx="10" fill="var(--card)" stroke="#2E5E3E" stroke-width="1.8"/>`+
-  `<text x="340" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2E5E3E">Americas → Europe &amp; Africa</text>`+
-  `<text x="340" y="126" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Maize (corn), potatoes, tomatoes,</text>`+
-  `<text x="340" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">cacao, tobacco (fueled population boom)</text>`+
-  `<rect x="234" y="238" width="212" height="58" rx="10" fill="var(--card)" stroke="#8C3B2B" stroke-width="1.8"/>`+
-  `<text x="340" y="259" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8C3B2B">Europe &amp; Africa → Americas</text>`+
-  `<text x="340" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Horses, cattle, pigs, wheat, sugar,</text>`+
-  `<text x="340" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8C3B2B">and epidemic diseases (smallpox)</text>`+
-  `<text x="28" y="398" font-size="11.5" font-weight="600" fill="var(--ink2)">Arrows illustrate hemispheric exchange flows; smallpox decimated up to 90% of Indigenous populations.</text>`
-),
-
-map1820=sv(740,440,
-  `<defs>`+
-    `<linearGradient id="seaGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE8EE" stop-opacity=".38"/><stop offset="100%" stop-color="#C6D9E4" stop-opacity=".22"/></linearGradient>`+
-  `</defs>`+
-  `<rect x="6" y="6" width="728" height="428" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
-  `<rect x="18" y="80" width="704" height="314" rx="10" fill="url(#seaGrad3)" stroke="var(--line)" stroke-width="1"/>`+
-  `<text class="map-title" x="28" y="40" font-size="21" font-weight="700">The Missouri Compromise (1820)</text>`+
-  `<text x="28" y="62" font-size="12.5" fill="var(--ink2)">Preserving Senate balance and dividing the Louisiana Territory along the 36°30′ parallel</text>`+
-  /* U.S. Outline */
-  `<path d="M110 118 L145 100 183 100 216 88 251 96 280 86 311 96 341 89 374 100 405 96 437 111 467 112 495 132 522 148 545 170 563 195 551 218 542 242 526 263 514 291 494 310 472 327 447 343 423 351 399 337 377 341 354 323 333 327 311 308 289 312 267 294 244 299 222 280 198 280 177 261 157 247 140 226 124 202 110 177 Z" fill="#EAE3D2" stroke="#5A4F45" stroke-width="2.4"/>`+
-  /* Free North Shading */
-  `<path d="M110 118 L145 100 183 100 216 88 251 96 280 86 311 96 341 89 374 100 405 96 437 111 467 112 495 132 522 148 545 170 563 195 L112 195 Z" fill="#1F4E68" opacity=".26"/>`+
-  /* Slave South Shading */
-  `<path d="M112 207 L545 207 542 242 526 263 514 291 494 310 472 327 447 343 423 351 399 337 377 341 354 323 333 327 311 308 289 312 267 294 244 299 222 280 198 280 177 261 157 247 140 226 124 202 Z" fill="#8C3B2B" opacity=".26"/>`+
-  /* 36°30' Line */
-  `<line x1="112" y1="206" x2="545" y2="206" stroke="#8C3B2B" stroke-width="4.5" stroke-dasharray="10 6"/>`+
-  `<rect x="122" y="182" width="128" height="20" rx="5" fill="#8C3B2B"/><text x="186" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFDF9">36°30′ Compromise Line</text>`+
-  /* Missouri Exception Box */
-  `<rect x="346" y="182" width="58" height="44" rx="6" fill="#8C3B2B" stroke="#FFFDF9" stroke-width="1.8"/><text x="375" y="203" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFDF9">MO</text><text x="375" y="217" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F7F3EA">(Slave)</text>`+
-  /* Maine Free State Callout */
-  `<rect x="468" y="102" width="84" height="32" rx="7" fill="#1F4E68" stroke="#FFFDF9" stroke-width="1.5"/><text x="510" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFDF9">Maine</text><text x="510" y="129" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE8EE">(Free State)</text>`+
-  /* Region Labels */
-  `<text x="275" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#1F4E68">Closed to Slavery</text><text x="275" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F4E68">(North of 36°30′ in LA Territory)</text>`+
-  `<text x="455" y="256" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8C3B2B">Slave States &amp; Territory</text>`+
-  `<g transform="translate(678,118)"><circle cx="0" cy="0" r="20" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/><path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#8C3B2B"/><path d="M-14 0 L0 -4 L14 0 L0 4 Z" fill="var(--ink2)"/><text x="0" y="-23" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">N</text></g>`+
-  `<text x="28" y="416" font-size="11.5" font-weight="600" fill="var(--ink2)">Missouri entered as a slave state north of 36°30′, balanced by Maine entering as a free state (12 free, 12 slave).</text>`
-),
-
-colTriangle=sv(460,235,
   `<rect x="4" y="4" width="452" height="227" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.8"/>`+
   `<text class="map-title" x="20" y="30" font-size="15.5" font-weight="700">Atlantic Triangular Trade System</text>`+
   `<polygon points="230,54 78,186 382,186" fill="none" stroke="var(--ink2)" stroke-width="2.2" stroke-dasharray="5 4"/>`+
@@ -451,14 +333,6 @@ u2:[
   ["The excerpt above from Governor William Berkeley reflects the immediate aftermath of which 1676 colonial uprising?",["King Philip's War","Bacon's Rebellion","The Stono Rebellion","The Pueblo Revolt"],1,"Nathaniel Bacon led landless former indentured servants and backcountry planters against Governor Berkeley, accelerating Virginia's shift to African slavery.",doc("“How miserable that man is that governs a people where six parts of seven at least are poor, indebted, discontented, and armed! They have burned Jamestown to ashes and marched against our authority.”","Virginia Governor William Berkeley, 1676")],
   ["The trade law excerpted above was designed by Parliament primarily to enforce which economic principle?",["Laissez-faire free trade","Mercantilism, by ensuring colonial raw materials enriched England and traveled on English ships","Religious toleration across all British colonies","Self-government through colonial legislatures"],1,"The Navigation Acts channeled valuable colonial cash crops like tobacco and sugar exclusively through England.",doc("“No goods or commodities whatsoever shall be imported into or exported out of any lands, islands, plantations, or territories to His Majesty belonging in Asia, Africa, or America, in any other ship or ships whatsoever, but in such ships as do truly belong only to the people of England.”","The Navigation Act of 1660")],
   ["Based on the map of British North America above, which territories did Great Britain gain control of east of the Mississippi River following the French and Indian War (1763)?",["Only the original 13 coastal colonies","The Province of Quebec, the Indian Reserve, and East and West Florida","All territories labeled '(Spain)' west of the Mississippi","Only Nova Scotia (NS)"],1,"The 1763 Treaty of Paris gave Britain Canada (Quebec), the interior east of the Mississippi (designated as the Indian Reserve), and Florida.",mapCol]
-],
-  ["The royal decree excerpted above best illustrates which feature of Spanish colonial rule in the Americas?",["The granting of full political independence to Native villages","The encomienda system, which extracted Native tribute and forced labor under the guise of Christian instruction","The establishment of elected colonial assemblies modeled on Parliament","A prohibition against Catholic missionary activity"],1,"Under the encomienda system, Spanish encomenderos demanded labor and gold from Native communities.",doc("“Because of the excessive liberty the Indians have been allowed, they flee from Christians and do not work. Therefore, I command you to compel the Indians to have dealings with the Christians and work in their mines and fields, instructing them in our Holy Catholic Faith.”","Queen Isabella of Spain, Royal Instructions on the Encomienda, 1503")],
-  ["The exchange of crops illustrated in the map above affected Europe and Africa primarily by…",["Causing widespread famine across Western Europe","Fueling significant population growth through high-calorie New World staples like potatoes and maize","Eliminating European demand for Asian luxury goods","Ending the transatlantic slave trade"],1,"Calorie-rich crops from the Americas such as maize and potatoes supported rapid population expansion in the Eastern Hemisphere.",mapColumbian]
-],
-u2:[
-  ["The excerpt above from Governor William Berkeley reflects the immediate aftermath of which 1676 colonial uprising?",["King Philip's War","Bacon's Rebellion","The Stono Rebellion","The Pueblo Revolt"],1,"Nathaniel Bacon led landless former indentured servants and backcountry planters against Governor Berkeley, accelerating Virginia's shift to African slavery.",doc("“How miserable that man is that governs a people where six parts of seven at least are poor, indebted, discontented, and armed! They have burned Jamestown to ashes and marched against our authority.”","Virginia Governor William Berkeley, 1676")],
-  ["The trade law excerpted above was designed by Parliament primarily to enforce which economic principle?",["Laissez-faire free trade","Mercantilism, by ensuring colonial raw materials enriched England and traveled on English ships","Religious toleration across all British colonies","Self-government through colonial legislatures"],1,"The Navigation Acts channeled valuable colonial cash crops like tobacco and sugar exclusively through England.",doc("“No goods or commodities whatsoever shall be imported into or exported out of any lands, islands, plantations, or territories to His Majesty belonging in Asia, Africa, or America, in any other ship or ships whatsoever, but in such ships as do truly belong only to the people of England.”","The Navigation Act of 1660")],
-  ["Based on the map of Eastern North America above, which feature acted as a natural barrier between British coastal settlements and the French-claimed interior prior to 1763?",["The Rio Grande","The Appalachian Mountains (marked as Line X)","The 49th parallel","The Sierra Nevada"],1,"The Appalachian Mountains separated the 13 British colonies from the Ohio and Mississippi River valleys.",mapCol]
 ],
 u3:[
   ["Based on the comparative diagram above, why did American leaders replace the government on the left with the government on the right in 1787?",["The Articles of Confederation gave the president too much military power","The Articles of Confederation lacked the power to tax or maintain domestic order, as shown by Shays' Rebellion","The Northwest Ordinance had legalized slavery in the Great Lakes region","States demanded the abolition of all federal courts"],1,"Weaknesses under the Articles—especially the inability to tax or suppress Shays' Rebellion—prompted the Constitutional Convention.",constDiagram],
