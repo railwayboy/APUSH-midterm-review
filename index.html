@@ -116,14 +116,14 @@ td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-ali
 .study-graphic text{font-family:var(--font-sans)}
 .study-graphic .map-title{font-family:var(--font-serif);font-weight:700}
 .map-frame{margin:12px auto 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.map-frame img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain;background:#fff}
+.map-frame svg{display:block;width:100%;height:auto}
 .map-frame figcaption{padding:8px 14px;font-size:12px;font-weight:600;color:var(--ink2);border-top:1px solid var(--line);background:var(--tint)}
 .q .study-graphic,.q .map-frame{max-width:100%;border-radius:12px}
 .q:has(.study-graphic),.q:has(.map-frame){padding:16px 18px 18px}
 .q:has(.study-graphic)>p:first-of-type,.q:has(.map-frame)>p:first-of-type{margin-top:8px}
 @media(max-width:600px){
   .top div{flex-wrap:wrap}
-  .top b{font-size:15px}
+  .top b{font-size:14px}
   nav{order:3;width:100%;margin-left:0;padding-bottom:2px}
   .view{padding:14px 12px 76px}
   .q{padding:12px}
@@ -157,32 +157,200 @@ const sv=(w,h,b)=>`<svg class="study-graphic" viewBox="0 0 ${w} ${h}" role="img"
 P=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
 T=(x,y,t,sz=11,wt=600)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${wt}">${t}</text>`,
 doc=(txt,cite)=>`<div class="doc-box">${txt}<cite>— ${cite}</cite></div>`,
-mapImg=(src,alt,cap,fb)=>`<figure class="map-frame"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/740x440/EFE8D8/231D18?text=${encodeURIComponent(fb)}'"><figcaption>${cap}</figcaption></figure>`;
+mapFig=(svgBody,cap)=>`<figure class="map-frame">${svgBody}<figcaption>${cap}</figcaption></figure>`;
 
-/* User-Provided Historical Maps */
-const mapCol=mapImg(
-  "GEM_PHOTO_81761898-3FA8-43D7-AD01-FE20F4A67064_L0_001_recent_photo_F136CAC3-958C-4320-B05B-E941DDE35E1F.jpg",
-  "Map of British North America showing the Proclamation Line of 1763, the 13 Colonies, Province of Quebec, and Indian Reserve",
-  "British North America following the Treaty of Paris (1763), showing the Proclamation Line along the Appalachian Mountains.",
-  "Proclamation Line of 1763 Map"
+/* High-Detail Vector Reconstructions Matching Your Exact 4 Historical Maps */
+const mapCol=mapFig(
+  `<svg class="study-graphic" viewBox="0 0 680 620" role="img" preserveAspectRatio="xMidYMid meet"><defs><pattern id="disputed1763" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="12" fill="#F29E8E"/><rect x="6" width="6" height="12" fill="#E49B34"/></pattern></defs><rect width="680" height="620" fill="#FFFFFF"/><path d="M10 38 H265 L288 68 L280 96 L10 105 Z" fill="#F29E8E" stroke="#FFF" stroke-width="1.5"/><path d="M10 105 H74 V162 L35 168 L10 158 Z" fill="url(#disputed1763)" stroke="#FFF" stroke-width="1.5"/><path d="M10 158 L35 168 L74 162 L92 142 L112 152 L98 175 L125 208 L152 252 L175 288 L195 335 L205 385 L182 435 L182 480 L215 512 L228 525 L195 548 L125 568 L48 595 L10 605 Z" fill="#DF9527" stroke="#FFF" stroke-width="1.8"/><path d="M45 168 V595 M10 250 H150 M10 340 H195 M10 435 H182 M95 435 V575" fill="none" stroke="#FFF" stroke-width="1.3"/><path d="M74 105 H280 L325 128 L420 128 L525 102 L582 28 L632 14 L665 65 L645 92 L595 55 L555 112 L485 135 L425 175 L418 228 L398 282 L385 332 L348 368 L338 408 L335 452 L372 488 L438 492 L478 552 L455 595 L428 585 L415 535 L385 495 L322 492 L255 495 L228 525 L215 512 L182 480 L182 435 L205 385 L195 335 L175 288 L152 252 L125 208 L98 175 L112 152 L92 142 L74 162 Z" fill="#F29E8E" stroke="#FFF" stroke-width="1.8"/><path d="M180 155 L225 235 L228 310 L205 385 M228 245 H345 M282 185 V305 M335 185 V285 M202 328 H378 M192 385 H338 M182 442 H335 M252 385 V495 M315 385 V492" fill="none" stroke="#FFF" stroke-width="1.4"/><path d="M135 118 Q175 82 225 95 Q205 118 165 116 Z" fill="#82AED4" stroke="#FFF" stroke-width="1.5"/><path d="M235 132 Q255 122 268 158 Q265 205 245 215 Q232 195 235 132 Z" fill="#82AED4" stroke="#FFF" stroke-width="1.5"/><path d="M265 132 Q305 125 325 155 Q305 178 288 162 Z" fill="#82AED4" stroke="#FFF" stroke-width="1.5"/><path d="M332 195 Q368 182 392 175 Q382 202 342 206 Z" fill="#82AED4" stroke="#FFF" stroke-width="1.5"/><path d="M402 162 Q435 148 458 145 Q448 168 408 172 Z" fill="#82AED4" stroke="#FFF" stroke-width="1.5"/><path d="M595 25 L622 72 L652 92 L612 128 L602 165 L618 182 L565 205 L532 228 L522 258 L502 275 L498 308 L522 335 L492 382 L442 418 L412 455 L395 485 L372 488 L335 452 L338 408 L348 368 L385 332 L398 282 L418 228 L425 175 L485 135 L515 112 L555 112 Z" fill="#F0604D" stroke="#FFF" stroke-width="1.6"/><path d="M555 75 L568 145 M535 108 L545 162 M538 148 L598 135 M538 168 L585 158 M515 112 L532 182 M425 175 L525 162 M522 175 L505 225 M422 222 L512 208 M495 212 L505 255 M418 242 L495 232 M398 282 L512 268 M385 332 L518 312 M348 368 L445 362 L485 385 M338 408 L385 415 L412 455" fill="none" stroke="#FFF" stroke-width="1.5"/><path d="M595 25 L555 112 L535 148 L515 112 L485 135 L425 175 L418 228 L398 282 L385 332 L348 368 L338 408 L335 452 L372 488 L395 485" fill="none" stroke="#F7E03C" stroke-width="4" stroke-linejoin="round"/><line x1="74" y1="68" x2="275" y2="62" stroke="#FFF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="18" y="64" font-size="11.5" font-weight="700" fill="#181818">HUDSON BAY COMPANY</text><text x="282" y="66" font-size="13" font-weight="700" fill="#181818">49°</text><text x="268" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#181818">PROVINCE OF</text><text x="268" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#181818">QUEBEC</text><text x="112" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#181818">(Spain)</text><text x="286" y="380" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">INDIAN</text><text x="286" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">RESERVE</text><text x="248" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">W FLA</text><text x="425" y="534" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">E FLA</text><text x="588" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#181818" transform="rotate(-10 588 92)">(to Mass)</text><text x="625" y="60" font-size="12.5" font-weight="700" fill="#181818">N S</text><text x="562" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">N H</text><text x="558" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#181818" transform="rotate(-10 558 167)">MASS</text><text x="598" y="196" font-size="12" font-weight="700" fill="#181818">R I</text><text x="585" y="216" font-size="12" font-weight="700" fill="#181818">CONN</text><text x="498" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">N Y</text><text x="462" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">PA</text><text x="526" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#181818">N J</text><text x="472" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#181818">MD</text><text x="522" y="262" font-size="11.5" font-weight="700" fill="#181818">DEL</text><text x="452" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">VA</text><text x="444" y="346" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">N C</text><text x="415" y="392" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">S C</text><text x="378" y="425" text-anchor="middle" font-size="12.5" font-weight="700" fill="#181818">GA</text><text x="394" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#181818" transform="rotate(-68 394 302)">Proclamation Line of 1763</text></svg>`,
+  "British North America following the Treaty of Paris (1763), showing the Proclamation Line along the Appalachian Mountains."
 ),
-map1853=mapImg(
-  "GEM_PHOTO_B09EB521-55AA-4B95-9939-CE0C3F06DF59_L0_001_recent_photo_5AE0C50E-959E-47BE-B0D5-D788C2860459.jpg",
-  "Map of U.S. Territorial Acquisitions showing Oregon Country, Mexican Cession, Gadsden Purchase, Texas Annexation, Louisiana Purchase, and Florida Cession",
-  "United States Territorial Acquisitions (1783–1853), showing major treaties, annexations, and cessions.",
-  "U.S. Territorial Acquisitions Map (1783-1853)"
+
+map1853=mapFig(
+  `<svg class="study-graphic" viewBox="0 0 740 480" role="img" preserveAspectRatio="xMidYMid meet">
+    <rect width="740" height="480" fill="#BCE0F5"/>
+    <!-- Canada & Mexico Background -->
+    <path d="M52 10 H695 V145 L625 148 L575 112 L525 108 L465 82 L375 72 L72 48 Z" fill="#EFE4C8" stroke="#A89A7E" stroke-width="1.2"/>
+    <path d="M88 282 L145 362 L182 418 L175 432 L132 372 L102 315 L95 342 L135 425 L195 475 H345 L335 415 L352 385 L295 345 L242 308 L158 295 Z" fill="#E6D5B0" stroke="#A89A7E" stroke-width="1.2"/>
+    <!-- Oregon Country (1846 - Dark Green) -->
+    <path d="M72 48 L195 62 L202 115 L222 148 L185 152 L175 138 L62 122 L54 88 Z" fill="#2A7A58" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Ceded to Britain 1818 (Orange sliver) -->
+    <path d="M195 62 L292 68 L285 58 L205 54 Z" fill="#E87D4E"/>
+    <!-- Ceded by Britain 1818 (Purple) -->
+    <path d="M292 68 L368 72 L365 115 L325 112 L295 92 Z" fill="#7D5FA6" stroke="#FFF" stroke-width="1"/>
+    <!-- Webster-Ashburton 1842 (Teal) -->
+    <path d="M368 72 L428 76 L402 96 L372 95 Z" fill="#189E9E"/>
+    <!-- Louisiana Purchase (1803 - Warm Tan/Brown) -->
+    <path d="M195 62 L292 68 L295 92 L325 112 L365 115 L372 95 L402 96 L425 158 L445 215 L455 275 L462 332 L412 335 L385 305 L368 265 L288 265 L288 228 L255 228 L245 175 L222 148 L202 115 Z" fill="#C49666" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Mexican Cession (1848 - Coral Red) -->
+    <path d="M62 122 L175 138 L185 152 L222 148 L245 175 L255 228 L288 228 L288 265 L268 292 L185 288 L158 282 L88 268 L52 212 L48 162 Z" fill="#EB5A3C" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Gadsden Purchase (1853 - Slate Blue) -->
+    <path d="M158 282 L185 288 L242 292 L242 308 L188 302 Z" fill="#6D8CB8" stroke="#FFF" stroke-width="1"/>
+    <!-- Texas Annexation (1845 - Golden Yellow) -->
+    <path d="M242 228 L288 228 L288 265 L368 265 L385 305 L402 335 L355 362 L348 408 L302 372 L272 342 L242 308 Z" fill="#F2C344" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Treaty of Paris 1783 (Light Sage Green) -->
+    <path d="M402 96 L485 112 L538 142 L585 128 L618 112 L585 192 L542 258 L518 312 L458 328 L455 275 L445 215 L425 158 Z" fill="#A9D18E" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Original 13 Colonies (Medium Green) -->
+    <path d="M618 112 L655 68 L678 95 L645 142 L622 178 L602 225 L575 268 L545 312 L518 312 L542 258 L585 192 Z" fill="#6BB36B" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Florida Cession 1819 & 1810/1813 -->
+    <path d="M442 328 L482 326 L482 342 L442 342 Z" fill="#B6499B"/>
+    <path d="M482 326 L545 318 L572 385 L558 395 L532 342 L482 342 Z" fill="#9A78B8" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Great Lakes -->
+    <path d="M412 95 Q445 82 475 95 Q455 108 422 106 Z M475 112 Q492 108 498 145 Q482 155 475 112 Z M502 112 Q528 108 538 132 Q518 142 502 112 Z" fill="#BCE0F5"/>
+    <!-- Labels -->
+    <text x="415" y="34" font-size="14" font-weight="800" fill="#1E293B">CANADA</text>
+    <text x="235" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Ceded to Great Britain, 1818</text>
+    <line x1="235" y1="26" x2="235" y2="56" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="335" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Ceded by</text>
+    <text x="335" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">Great Britain,</text>
+    <text x="335" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">1818</text>
+    <text x="558" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Ceded by Britain,</text>
+    <text x="558" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">Webster-Ashburton Treaty,</text>
+    <text x="558" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">1842</text>
+    <line x1="472" y1="54" x2="405" y2="82" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="128" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111">OREGON COUNTRY</text>
+    <text x="128" y="103" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">From Great Britain,</text>
+    <text x="128" y="117" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">1846</text>
+    <text x="338" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#111">LOUISIANA PURCHASE</text>
+    <text x="338" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#111">Bought from France, 1803</text>
+    <text x="146" y="198" text-anchor="middle" font-size="13" font-weight="800" fill="#111">MEXICAN CESSION</text>
+    <text x="146" y="213" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">From Mexico by Treaty of</text>
+    <text x="146" y="227" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">Guadalupe Hidalgo, 1848</text>
+    <text x="186" y="328" text-anchor="middle" font-size="12" font-weight="800" fill="#111">GADSDEN PURCHASE</text>
+    <text x="186" y="342" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">Bought from Mexico, 1853</text>
+    <line x1="192" y1="315" x2="195" y2="296" stroke="#111" stroke-width="1.2"/>
+    <text x="322" y="308" text-anchor="middle" font-size="12.5" font-weight="800" fill="#111">TEXAS ANNEXATION</text>
+    <text x="322" y="323" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">Annexed</text>
+    <text x="322" y="336" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">independent republic,</text>
+    <text x="322" y="349" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">1845</text>
+    <text x="515" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">From Great Britain</text>
+    <text x="515" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">by Treaty of Paris,</text>
+    <text x="515" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">1783</text>
+    <text x="606" y="182" text-anchor="middle" font-size="12" font-weight="800" fill="#111" transform="rotate(-64 606 182)">ORIGINAL 13 COLONIES</text>
+    <text x="572" y="348" text-anchor="middle" font-size="12" font-weight="800" fill="#111">FLORIDA</text>
+    <text x="572" y="362" text-anchor="middle" font-size="12" font-weight="800" fill="#111">CESSION</text>
+    <text x="572" y="376" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">From Spain,</text>
+    <text x="572" y="389" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111">1819</text>
+    <text x="262" y="396" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">MEXICO</text>
+    <text x="55" y="392" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#1D6FA5">PACIFIC</text>
+    <text x="55" y="408" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#1D6FA5">OCEAN</text>
+    <text x="665" y="268" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#1D6FA5">ATLANTIC</text>
+    <text x="665" y="284" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#1D6FA5">OCEAN</text>
+    <text x="462" y="415" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#1D6FA5">Gulf of Mexico</text>
+    <rect x="208" y="446" width="168" height="24" rx="5" fill="#FFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="292" y="462" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">Modern U.S. boundaries shown</text>
+  </svg>`,
+  "United States Territorial Acquisitions (1783–1853), showing major treaties, annexations, and cessions."
 ),
-mapColumbian=mapImg(
-  "GEM_PHOTO_5A52E5C9-3FEC-4CB6-B743-7CD75397E32B_L0_001_recent_photo_A341B1D9-2869-4B07-AB89-3B8CC1BF363E.jpg",
-  "Map of the Columbian Exchange showing crops, livestock, and diseases moving between the Americas, Europe, Africa, and Asia",
-  "The Columbian Exchange: transatlantic transfer of crops, livestock, and epidemic diseases after 1492.",
-  "The Columbian Exchange Map"
+
+mapColumbian=mapFig(
+  `<svg class="study-graphic" viewBox="0 0 700 480" role="img" preserveAspectRatio="xMidYMid meet">
+    <rect width="700" height="480" fill="#DDF0FA"/>
+    <!-- North America -->
+    <path d="M18 22 H218 L242 52 L195 95 L178 148 L142 188 L112 215 L145 245 L125 255 L85 215 L45 178 L18 142 Z" fill="#BEB3BA"/>
+    <!-- South America -->
+    <path d="M152 248 L195 255 L252 295 L285 335 L255 395 L215 448 L195 465 L182 415 L165 345 L142 295 Z" fill="#BEB3BA"/>
+    <!-- Europe -->
+    <path d="M405 22 H555 L545 92 L505 128 L465 135 L425 132 L408 105 L432 82 L412 58 Z" fill="#BEB3BA"/>
+    <!-- Asia -->
+    <path d="M555 22 H692 V225 L635 205 L595 175 L545 142 L545 92 Z" fill="#BEB3BA"/>
+    <!-- Africa -->
+    <path d="M398 145 L465 142 L528 162 L565 215 L542 295 L498 368 L465 375 L445 315 L435 252 L382 238 L368 192 Z" fill="#BEB3BA"/>
+    <!-- Continent Labels -->
+    <text x="112" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#181818">NORTH AMERICA</text>
+    <text x="218" y="328" text-anchor="middle" font-size="13" font-weight="800" fill="#181818">SOUTH AMERICA</text>
+    <text x="498" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#181818">EUROPE</text>
+    <text x="625" y="116" text-anchor="middle" font-size="13" font-weight="800" fill="#181818">ASIA</text>
+    <text x="505" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#181818">AFRICA</text>
+    <text x="275" y="148" text-anchor="middle" font-size="12" font-weight="700" font-style="italic" fill="#1A6EA8">Atlantic Ocean</text>
+    <text x="72" y="312" text-anchor="middle" font-size="12" font-weight="700" font-style="italic" fill="#1A6EA8">Pacific Ocean</text>
+    <text x="635" y="392" text-anchor="middle" font-size="12" font-weight="700" font-style="italic" fill="#1A6EA8">Indian Ocean</text>
+    <!-- Curved Transfer Arrows -->
+    <!-- Livestock/Wheat (Maroon: Europe -> North America) -->
+    <path d="M475 72 Q295 8 122 72" fill="none" stroke="#9C2A23" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="106,78 130,58 126,86" fill="#9C2A23"/>
+    <text x="298" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">Cattle, horses, pigs, wheat, rye</text>
+    <!-- Smallpox (Gold: Europe -> North America) -->
+    <path d="M462 88 Q295 34 148 92" fill="none" stroke="#EBC434" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="132,98 155,78 152,106" fill="#EBC434"/>
+    <text x="298" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#181818">Smallpox</text>
+    <!-- Maize, potatoes, tobacco, cacao (Blue: Americas -> Europe/Africa) -->
+    <path d="M132 212 Q185 112 438 112" fill="none" stroke="#1E5AA8" stroke-width="15" stroke-linecap="round"/>
+    <polygon points="456,112 432,98 432,126" fill="#1E5AA8"/>
+    <path d="M385 114 Q415 135 425 178" fill="none" stroke="#1E5AA8" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="428,194 410,174 438,170" fill="#1E5AA8"/>
+    <text x="285" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">Maize, potatoes, tobacco, beans, squash, cacao</text>
+    <!-- Syphilis (Gold: Americas -> Europe) -->
+    <path d="M148 225 Q235 162 452 132" fill="none" stroke="#EBC434" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="468,128 444,118 448,144" fill="#EBC434"/>
+    <text x="285" y="169" text-anchor="middle" font-size="11" font-weight="800" fill="#181818">Syphilis</text>
+    <!-- Sugar, rice (Maroon: Asia/Africa -> Americas) -->
+    <path d="M685 198 Q565 162 465 158" fill="none" stroke="#9C2A23" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="448,158 470,145 470,171" fill="#9C2A23"/>
+    <text x="582" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">Sugar, rice, tea</text>
+    <path d="M372 195 Q285 192 205 205" fill="none" stroke="#9C2A23" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="188,208 212,192 214,218" fill="#9C2A23"/>
+    <text x="285" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Sugar, rice</text>
+    <!-- Malaria, yellow fever (Gold: Africa -> South America) -->
+    <path d="M368 226 Q282 224 212 248" fill="none" stroke="#EBC434" stroke-width="13" stroke-linecap="round"/>
+    <polygon points="195,254 218,234 222,260" fill="#EBC434"/>
+    <text x="285" y="232" text-anchor="middle" font-size="10.5" font-weight="800" fill="#181818">Malaria, yellow fever</text>
+    <!-- Cassava, manioc, cacao (Blue: South America -> Africa) -->
+    <path d="M275 302 Q368 278 465 272" fill="none" stroke="#1E5AA8" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="484,271 460,258 461,285" fill="#1E5AA8"/>
+    <text x="372" y="285" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">Cassava, manioc, cacao</text>
+    <!-- Sugar, rice (Maroon: Indian Ocean -> Brazil) -->
+    <path d="M692 318 Q485 452 252 355" fill="none" stroke="#9C2A23" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="236,348 264,344 254,368" fill="#9C2A23"/>
+    <text x="445" y="408" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Sugar, rice</text>
+    <text x="350" y="464" text-anchor="middle" font-size="15" font-weight="800" fill="#181818">The Columbian Exchange</text>
+  </svg>`,
+  "The Columbian Exchange: transatlantic transfer of crops, livestock, and epidemic diseases after 1492."
 ),
-map1820=mapImg(
-  "GEM_PHOTO_6CC9F4D6-BD3C-4D0F-84E4-9EEA86C80A9F_L0_001_69E9E3BB-22FD-49F3-A81D-60D0EC1AA986_IMG_4815.jpeg",
-  "Map of the Missouri Compromise showing Free States in blue, Slave States in red, striped New States (Missouri and Maine), and the yellow Missouri Compromise Line",
-  "The Missouri Compromise (1820), illustrating Free States, Slave States, newly admitted states, and the 36°30′ Compromise Line.",
-  "The Missouri Compromise Map (1820)"
+
+map1820=mapFig(
+  `<svg class="study-graphic" viewBox="0 0 640 460" role="img" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <pattern id="moStripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="12" fill="#C42B2B"/>
+        <rect x="6" width="6" height="12" fill="#FFFFFF"/>
+      </pattern>
+      <pattern id="meStripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="12" fill="#1D5B96"/>
+        <rect x="6" width="6" height="12" fill="#FFFFFF"/>
+      </pattern>
+      <pattern id="legStripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="10" fill="#1D5B96"/>
+        <rect x="5" width="5" height="10" fill="#C42B2B"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="460" fill="#FFFFFF"/>
+    <text x="320" y="34" text-anchor="middle" font-size="22" font-weight="800" fill="#111">The Missouri Compromise</text>
+    <!-- Unorganized Western & Southern Territories (Gray) -->
+    <path d="M58 55 L145 72 L385 88 L385 112 L322 112 L322 162 L338 205 L342 252 L348 298 L362 342 L342 385 L292 342 L255 312 L195 305 L148 272 L65 245 L32 162 Z" fill="#C4C9C7" stroke="#FFF" stroke-width="1.5"/>
+    <path d="M65 118 H322 M65 178 H332 M135 72 V272 M212 80 V305 M278 85 V332" fill="none" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Free States (Deep Blue) -->
+    <path d="M322 112 L385 112 L412 102 L448 118 L475 135 L502 142 L532 122 L565 102 L582 118 L572 152 L552 172 L512 182 L475 202 L435 215 L408 212 L388 182 L338 162 L322 162 Z" fill="#1D5B96" stroke="#FFF" stroke-width="1.4"/>
+    <path d="M368 112 V175 M412 118 V212 M448 128 V208 M492 142 V188 M542 115 V168" fill="none" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Maine (New Free State - Blue/White Striped) -->
+    <path d="M578 58 L598 52 L615 88 L592 112 L578 98 Z" fill="url(#meStripe)" stroke="#1D5B96" stroke-width="1.4"/>
+    <!-- Missouri (New Slave State - Red/White Striped) -->
+    <path d="M332 162 L388 162 L408 212 L342 212 Z" fill="url(#moStripe)" stroke="#C42B2B" stroke-width="1.5"/>
+    <!-- Slave States (Crimson Red) -->
+    <path d="M342 212 L408 212 L435 215 L475 202 L512 182 L548 175 L562 205 L538 245 L512 285 L518 338 L502 348 L482 308 L445 305 L395 305 L382 338 L352 335 L342 295 Z" fill="#C42B2B" stroke="#FFF" stroke-width="1.4"/>
+    <path d="M342 255 H395 M395 212 V305 M438 215 V305 M478 202 V305 M405 242 H542 M405 272 H522" fill="none" stroke="#FFF" stroke-width="1.2"/>
+    <!-- Missouri Compromise Line (Thick Yellow Horizontal Line at 36°30') -->
+    <line x1="278" y1="214" x2="395" y2="214" stroke="#E5C82E" stroke-width="6" stroke-linecap="round"/>
+    <!-- Legend (Bottom Left) -->
+    <rect x="34" y="318" width="44" height="16" fill="#1D5B96" stroke="#222" stroke-width="1"/>
+    <text x="88" y="331" font-size="13" font-weight="600" fill="#111">Free States</text>
+    <rect x="34" y="344" width="44" height="16" fill="#C42B2B" stroke="#222" stroke-width="1"/>
+    <text x="88" y="357" font-size="13" font-weight="600" fill="#111">Slave States</text>
+    <rect x="34" y="370" width="44" height="16" fill="url(#legStripe)" stroke="#222" stroke-width="1"/>
+    <text x="88" y="383" font-size="13" font-weight="600" fill="#111">New States</text>
+    <line x1="34" y1="406" x2="78" y2="406" stroke="#E5C82E" stroke-width="6"/>
+    <text x="88" y="411" font-size="13" font-weight="600" fill="#111">Missouri Compromise Line</text>
+  </svg>`,
+  "The Missouri Compromise (1820), illustrating Free States, Slave States, newly admitted states, and the 36°30′ Compromise Line."
 );
 
 /* Supporting Historical Diagrams */
