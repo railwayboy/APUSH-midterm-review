@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="APUSH First Semester Midterm Review: Time Periods 1-5 lessons, primary source lab, accurate historical maps, and a 55-question document-based practice midterm.">
+<meta name="description" content="APUSH First Semester Midterm Review: Time Periods 1-5 lessons, primary source lab, clean, labeled historical map visuals, and a 55-question document-based practice midterm.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>APUSH Midterm Review</title>
 <meta name="color-scheme" content="light dark">
@@ -105,6 +105,19 @@ td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-ali
 .rep-chip{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--card));border-radius:8px;padding:8px 10px;font-size:13.5px}
 .rep-chip b{color:var(--c);display:block;font-size:15px}
 .focus-card{border-left:4px solid var(--bad);background:var(--badbg);border-radius:8px;padding:10px 14px;margin:8px 0}
+
+.study-graphic{overflow:visible}
+.q .study-graphic{max-width:100%;border-radius:12px}
+.q:has(.study-graphic){padding:16px 18px 18px}
+.q:has(.study-graphic)>p:first-of-type{margin-top:8px}
+@media(max-width:600px){
+  .top div{flex-wrap:wrap}
+  .top b{font-size:14px}
+  nav{order:3;width:100%;margin-left:0;padding-bottom:2px}
+  .view{padding:14px 12px 76px}
+  .q{padding:12px}
+}
+
 </style>
 </head>
 <body>
@@ -130,70 +143,72 @@ window.onerror=function(m,u,l){
 };
 
 /* SVG Helpers */
-const sv=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:8px 0 12px;color:var(--ink)" fill="currentColor" font-family="Century Gothic, sans-serif" font-size="11">${b}</svg>`,
+const sv=(w,h,b)=>`<svg class="study-graphic" viewBox="0 0 ${w} ${h}" role="img" style="width:100%;height:auto;display:block;margin:12px auto 16px;color:var(--ink)" fill="currentColor" font-family="system-ui,-apple-system,sans-serif" font-size="12" preserveAspectRatio="xMidYMid meet">${b}</svg>`,
 P=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
 T=(x,y,t,sz=11)=>`<text x="${x}" y="${y}" font-size="${sz}">${t}</text>`,
 doc=(txt,cite)=>`<div class="doc-box">${txt}<cite>— ${cite}</cite></div>`;
 
 /* Accurate Geographical Maps & Diagrams */
-const map1853=sv(360,215,
-  `<rect x="4" y="4" width="352" height="184" rx="6" fill="color-mix(in srgb,var(--u2) 7%,var(--paper))" stroke="currentColor" stroke-width="1.3"/>`+
-  `<path d="M222 34 L250 38 L272 44 L298 36 L316 20 L328 24 L318 46 L300 66 L292 88 L276 116 L278 144 L268 146 L262 124 L234 124 L222 114 L224 88 L218 62 Z" fill="#5C3A78" opacity=".2" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M262 124 L276 124 L283 148 L275 151 L269 131 L262 128 Z" fill="#2E5E3E" opacity=".3" stroke="currentColor" stroke-width="1"/>`+
-  `<path d="M126 34 L222 34 L218 62 L224 88 L222 114 L234 124 L238 140 L204 137 L200 112 L176 112 L176 92 L154 92 L144 72 L126 62 Z" fill="#1F4E68" opacity=".26" stroke="currentColor" stroke-width="1.1"/>`+
-  `<line x1="154" y1="92" x2="224" y2="92" stroke="#8C3B2B" stroke-width="1.5" stroke-dasharray="3 2"/>`+
-  `<path d="M36 22 L126 22 L126 62 L92 62 L32 62 L30 42 Z" fill="#2E5E3E" opacity=".28" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M32 62 L92 62 L126 62 L144 72 L154 92 L154 112 L120 118 L86 116 L54 106 L34 86 Z" fill="#8C3B2B" opacity=".28" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M86 116 L120 118 L120 124 L94 122 Z" fill="#4A4238" opacity=".35" stroke="currentColor" stroke-width=".9"/>`+
-  `<path d="M154 92 L176 92 L176 112 L200 112 L204 137 L186 158 L168 140 L154 134 L142 116 L154 112 Z" fill="#9C6615" opacity=".3" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M236 44 Q248 40 258 46 Q250 53 238 50 Z M262 47 Q273 44 280 50 Q271 55 262 51 Z" fill="var(--paper)" stroke="currentColor" stroke-width=".8"/>`+
-  T(48,45,"Region 1",9.5)+T(52,55,"(1846)",8.5)+
-  T(158,64,"Region 2",9.5)+T(162,74,"(1803)",8.5)+
-  T(172,88,"36°30'",8)+
-  T(66,89,"Region 3",9.5)+T(70,99,"(1848)",8.5)+
-  T(164,126,"Region 4",9.5)+T(168,136,"(1845)",8.5)+
-  T(246,84,"Original U.S.",9.5)+T(248,95,"& 1783",8.5)+
-  T(44,203,"United States Territorial Expansion, 1783–1853",10)
+const map1853=sv(720,430,
+  `<rect x="8" y="8" width="704" height="414" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
+  `<text x="34" y="42" font-size="20" font-weight="700">United States territorial expansion, 1783–1853</text>`+
+  `<text x="34" y="65" font-size="12" fill="var(--ink2)">Schematic geography · colored regions identify major acquisitions</text>`+
+  `<path d="M96 143 L127 123 155 116 180 101 211 100 233 86 260 94 278 83 306 93 328 83 354 94 377 85 402 96 429 92 454 105 478 103 502 118 527 116 550 133 578 139 601 157 620 178 614 197 596 205 590 225 571 235 562 257 548 275 538 299 520 317 500 325 483 344 461 353 442 370 423 371 407 354 390 356 376 337 355 341 337 324 316 328 299 313 278 315 262 299 241 302 224 284 205 285 187 268 168 263 151 244 133 232 119 209 105 194 94 170 Z" fill="#E9E2D5" stroke="#6C6258" stroke-width="3" stroke-linejoin="round"/>`+
+  `<path d="M96 143 L127 123 155 116 180 101 211 100 233 86 260 94 278 83 306 93 328 83 354 94 377 85 402 96 429 92 454 105 478 103 502 118 527 116 550 133 578 139 601 157 620 178 614 197 596 205 590 225 571 235 562 257 548 275 538 299 520 317 500 325 483 344 461 353 442 370 423 371 407 354 390 356 376 337 355 341 337 324 316 328 299 313 278 315 262 299 241 302 224 284 205 285 187 268 168 263 151 244 133 232 119 209 105 194 94 170 Z" fill="none" stroke="#6C6258" stroke-width="3"/>`+
+  `<path d="M96 143 L127 123 155 116 180 101 211 100 233 86 260 94 278 83 306 93 328 83 354 94 377 85 402 96 429 92 454 105 478 103 502 118 527 116 550 133 578 139 601 157 620 178 614 197 596 205 590 225 571 235 562 257 548 275 538 299 520 317 500 325 483 344 461 353 442 370 423 371 407 354 390 356 376 337 355 341 337 324 316 328 299 313 278 315 262 299 241 302 224 284 205 285 187 268 168 263 151 244 133 232 119 209 105 194 94 170 Z" fill="#F2EDE4" opacity=".75"/>`+
+  /* Region overlays are intentionally schematic but follow recognizable continental positions. */
+  `<path d="M101 146 L132 126 177 105 222 94 254 99 273 119 259 145 226 155 193 157 160 169 126 169 Z" fill="#2E5E3E" opacity=".8"/>`+
+  `<path d="M258 147 L276 119 309 104 348 105 383 111 416 126 435 150 414 173 385 181 354 174 323 183 292 174 267 166 Z" fill="#5C3A78" opacity=".75"/>`+
+  `<path d="M128 172 L160 169 193 157 226 155 259 145 267 166 292 174 323 183 354 174 374 196 355 221 328 237 300 248 270 249 245 265 218 261 193 244 168 235 148 213 Z" fill="#8C3B2B" opacity=".75"/>`+
+  `<path d="M355 221 L374 196 407 183 435 180 460 192 474 216 459 241 433 256 410 272 389 258 369 245 Z" fill="#9C6615" opacity=".85"/>`+
+  `<path d="M94 170 L105 194 119 209 133 232 151 244 168 263 187 268 205 285 224 284 241 302 262 299 278 315 299 313 316 328 337 324 355 341 376 337 390 356 407 354 423 371" fill="none" stroke="#6C6258" stroke-width="1.5"/>`+
+  `<path d="M365 178 Q390 194 409 218" fill="none" stroke="#1F4E68" stroke-width="2" stroke-dasharray="6 5"/>`+
+  `<text x="143" y="139" font-size="14" font-weight="700" fill="#fff">1 · Oregon</text><text x="306" y="143" font-size="14" font-weight="700" fill="#fff">2 · Louisiana Purchase</text><text x="170" y="207" font-size="14" font-weight="700" fill="#fff">3 · Mexican Cession</text><text x="382" y="230" font-size="14" font-weight="700" fill="#fff">4 · Texas</text>`+
+  `<text x="468" y="390" font-size="12" fill="var(--ink2)">Atlantic Ocean</text><text x="34" y="390" font-size="12" fill="var(--ink2)">Pacific Ocean</text>`+
+  `<path d="M660 105 V65 M650 76 L660 64 670 76" stroke="var(--ink2)" stroke-width="2" fill="none"/><text x="654" y="54" font-size="12" font-weight="700">N</text>`
 ),
-mapCol=sv(360,210,
-  `<rect x="4" y="4" width="352" height="182" rx="6" fill="color-mix(in srgb,var(--u2) 7%,var(--paper))" stroke="currentColor" stroke-width="1.3"/>`+
-  `<path d="M266 18 L278 24 L268 42 L252 50 L256 54 L242 58 L234 74 L228 92 L212 112 L202 132 L208 164 L198 168 L192 142 L166 142 L152 150 L144 134 L148 92 L162 60 L198 38 L234 26 Z" fill="#2E5E3E" opacity=".18" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M236 36 L216 64 L198 94 L182 124" fill="none" stroke="#8C3B2B" stroke-width="2.5" stroke-dasharray="4 2"/>`+
-  `<path d="M168 44 Q182 39 194 44 Q186 50 172 48 Z M198 43 Q210 40 218 44 L256 22" fill="none" stroke="#1F4E68" stroke-width="1.6"/>`+
-  `<path d="M156 54 L152 94 L156 140 M154 84 L188 68" fill="none" stroke="#1F4E68" stroke-width="1.6"/>`+
-  T(236,53,"New England",8.5)+T(208,76,"Middle",8.5)+T(188,108,"Southern",8.5)+
-  T(172,76,"Line X",8.5)+T(166,85,"(1763)",8)+
-  T(158,104,"Ohio &",8)+T(158,113,"Miss. Valley",8)+
-  T(262,102,"Atlantic",9)+T(264,113,"Ocean",9)+
-  T(52,199,"Eastern North America & the Proclamation Line of 1763",10)
+mapCol=sv(720,430,
+  `<rect x="8" y="8" width="704" height="414" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
+  `<text x="34" y="42" font-size="20" font-weight="700">Eastern North America before 1763</text><text x="34" y="65" font-size="12" fill="var(--ink2)">British coastal colonies, Appalachian Mountains, and French-claimed interior</text>`+
+  `<path d="M410 86 L451 75 487 84 516 101 545 111 571 130 590 155 608 174 622 203 609 222 601 245 581 260 572 285 551 301 536 326 510 342 482 350 460 370 433 361 419 341 399 330 382 305 362 286 350 258 342 231 351 205 365 181 376 153 392 126 Z" fill="#E9E2D5" stroke="#6C6258" stroke-width="3"/>`+
+  `<path d="M410 86 L451 75 487 84 516 101 545 111 571 130 590 155 608 174 622 203 609 222 601 245 581 260 572 285 551 301 536 326 510 342 482 350 460 370 433 361 419 341 399 330 382 305 362 286 350 258 342 231 351 205 365 181 376 153 392 126 Z" fill="#D9E7D5" opacity=".65"/>`+
+  `<path d="M390 109 Q408 141 410 173 Q420 202 413 229 Q421 258 439 284 Q450 310 467 337" fill="none" stroke="#8C3B2B" stroke-width="8" stroke-linecap="round"/>`+
+  `<path d="M390 109 Q408 141 410 173 Q420 202 413 229 Q421 258 439 284 Q450 310 467 337" fill="none" stroke="#F7F3EA" stroke-width="2" stroke-dasharray="3 8"/>`+
+  `<path d="M458 95 Q478 125 482 154 L487 190 500 222 513 250 530 282" fill="none" stroke="#1F4E68" stroke-width="2" stroke-dasharray="5 5"/>`+
+  `<text x="505" y="139" font-size="15" font-weight="700">British colonies</text><text x="505" y="158" font-size="12">Atlantic coast</text>`+
+  `<text x="210" y="172" font-size="16" font-weight="700">French-claimed</text><text x="210" y="192" font-size="16" font-weight="700">interior</text>`+
+  `<text x="348" y="226" font-size="13" font-weight="700" transform="rotate(78 348 226)">Appalachian Mountains</text>`+
+  `<text x="34" y="365" font-size="12" fill="var(--ink2)">Ohio River Valley</text><text x="34" y="384" font-size="12" fill="var(--ink2)">and Mississippi Valley</text>`+
+  `<path d="M660 105 V65 M650 76 L660 64 670 76" stroke="var(--ink2)" stroke-width="2" fill="none"/><text x="654" y="54" font-size="12" font-weight="700">N</text>`
 ),
-mapColumbian=sv(360,195,
-  `<rect x="4" y="4" width="352" height="168" rx="6" fill="color-mix(in srgb,var(--u1) 6%,var(--paper))" stroke="currentColor" stroke-width="1.3"/>`+
-  `<path d="M36 28 L88 26 L104 48 L86 72 L96 86 L124 102 L114 148 L96 154 L88 112 L74 88 L52 64 Z" fill="#2E5E3E" opacity=".24" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M242 22 L316 22 L322 54 L274 58 L254 52 Z" fill="#1F4E68" opacity=".24" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M244 64 L298 64 L318 98 L294 148 L272 146 L264 104 L238 94 Z" fill="#9C6615" opacity=".24" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M106 54 Q175 28 238 44" fill="none" stroke="#2E5E3E" stroke-width="2"/>`+
-  `<path d="M238 78 Q175 104 104 82" fill="none" stroke="#8C3B2B" stroke-width="2"/>`+
-  `<polygon points="238,44 230,39 231,48" fill="#2E5E3E"/>`+
-  `<polygon points="104,82 112,78 111,87" fill="#8C3B2B"/>`+
-  T(44,50,"Americas",9.5)+T(264,42,"Europe",9.5)+T(268,96,"Africa",9.5)+
-  T(118,30,"Maize, Potatoes, Cacao, Tobacco",8.5)+
-  T(114,108,"Horses, Cattle, Sugar, Smallpox",8.5)+
-  T(74,185,"The Columbian Exchange (Post-1492)",10)
+mapColumbian=sv(720,390,
+  `<rect x="8" y="8" width="704" height="374" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
+  `<text x="34" y="42" font-size="20" font-weight="700">The Columbian Exchange</text><text x="34" y="65" font-size="12" fill="var(--ink2)">Transatlantic movement of crops, animals, people, and disease after 1492</text>`+
+  `<path d="M92 126 L130 105 169 110 194 132 208 158 196 183 180 207 171 238 149 258 130 243 118 216 100 192 86 160 Z" fill="#DCE8D8" stroke="#55735B" stroke-width="3"/>`+
+  `<path d="M151 260 L176 267 194 292 186 327 171 351 156 331 149 301 138 279 Z" fill="#DCE8D8" stroke="#55735B" stroke-width="3"/>`+
+  `<path d="M438 118 L465 103 495 110 516 128 540 133 558 155 553 177 534 191 515 183 496 199 476 183 454 170 435 147 Z" fill="#DCE8D8" stroke="#55735B" stroke-width="3"/>`+
+  `<path d="M475 199 L505 194 535 212 552 244 540 278 519 308 496 318 477 295 468 264 455 236 Z" fill="#DCE8D8" stroke="#55735B" stroke-width="3"/>`+
+  `<text x="100" y="174" font-size="16" font-weight="700">Americas</text><text x="452" y="151" font-size="16" font-weight="700">Europe</text><text x="492" y="256" font-size="16" font-weight="700">Africa</text>`+
+  `<path d="M211 142 C278 92 355 92 428 132" fill="none" stroke="#2E5E3E" stroke-width="4"/><path d="M416 120 L431 133 413 139" fill="none" stroke="#2E5E3E" stroke-width="4"/>`+
+  `<path d="M429 194 C354 244 276 244 205 204" fill="none" stroke="#8C3B2B" stroke-width="4"/><path d="M218 192 L202 203 221 210" fill="none" stroke="#8C3B2B" stroke-width="4"/>`+
+  `<rect x="240" y="94" width="146" height="48" rx="8" fill="var(--card)" stroke="#2E5E3E" stroke-width="1.5"/><text x="313" y="114" text-anchor="middle" font-size="12" font-weight="700">Americas → Europe/Africa</text><text x="313" y="130" text-anchor="middle" font-size="11">Maize · potatoes · cacao</text>`+
+  `<rect x="240" y="220" width="146" height="48" rx="8" fill="var(--card)" stroke="#8C3B2B" stroke-width="1.5"/><text x="313" y="240" text-anchor="middle" font-size="12" font-weight="700">Europe/Africa → Americas</text><text x="313" y="256" text-anchor="middle" font-size="11">Horses · cattle · sugar · disease</text>`+
+  `<text x="34" y="365" font-size="11" fill="var(--ink2)">Arrows show broad exchange routes, not exact shipping paths.</text>`
 ),
-map1820=sv(360,210,
-  `<rect x="4" y="4" width="352" height="182" rx="6" fill="color-mix(in srgb,var(--u4) 6%,var(--paper))" stroke="currentColor" stroke-width="1.3"/>`+
-  `<path d="M214 34 L298 36 L316 20 L328 24 L318 46 L296 68 L220 74 L214 54 Z" fill="#1F4E68" opacity=".26" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M220 74 L296 68 L276 116 L282 148 L272 150 L264 126 L216 126 L218 96 Z" fill="#8C3B2B" opacity=".26" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M126 34 L214 34 L214 54 L220 74 L218 92 L154 92 L144 72 L126 62 Z" fill="#2E5E3E" opacity=".22" stroke="currentColor" stroke-width="1.1"/>`+
-  `<rect x="196" y="72" width="24" height="20" fill="#8C3B2B" opacity=".45" stroke="currentColor" stroke-width="1.1"/>`+
-  `<path d="M154 92 L218 92 L216 126 L184 126 L184 110 L154 110 Z" fill="#8C3B2B" opacity=".18" stroke="currentColor" stroke-width="1"/>`+
-  `<line x1="150" y1="92" x2="224" y2="92" stroke="#8C3B2B" stroke-width="2.2" stroke-dasharray="4 2"/>`+
-  T(134,54,"Closed to Slavery",8.5)+T(142,64,"(North of 36°30')",8)+
-  T(201,85,"MO",8.5)+T(298,33,"ME (Free)",8)+
-  T(234,56,"Free States",9)+T(234,104,"Slave States",9)+
-  T(152,104,"36°30' Line",8.5)+
-  T(58,199,"Sectional Balance under the Missouri Compromise (1820)",10)
+map1820=sv(720,410,
+  `<rect x="8" y="8" width="704" height="394" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+
+  `<text x="34" y="42" font-size="20" font-weight="700">The Missouri Compromise, 1820</text><text x="34" y="65" font-size="12" fill="var(--ink2)">Free and slave-state balance and the 36°30′ boundary in the Louisiana Territory</text>`+
+  `<path d="M110 118 L145 100 183 100 216 88 251 96 280 86 311 96 341 89 374 100 405 96 437 111 467 112 495 132 522 148 545 170 563 195 551 218 542 242 526 263 514 291 494 310 472 327 447 343 423 351 399 337 377 341 354 323 333 327 311 308 289 312 267 294 244 299 222 280 198 280 177 261 157 247 140 226 124 202 110 177 Z" fill="#E9E2D5" stroke="#6C6258" stroke-width="3"/>`+
+  `<path d="M110 118 L145 100 183 100 216 88 251 96 280 86 311 96 341 89 374 100 405 96 437 111 467 112 495 132 522 148 545 170 563 195 551 218 542 242 526 263 514 291 494 310 472 327 447 343 423 351 399 337 377 341 354 323 333 327 311 308 289 312 267 294 244 299 222 280 198 280 177 261 157 247 140 226 124 202 110 177 Z" fill="#E9E2D5"/>`+
+  `<path d="M110 118 L145 100 183 100 216 88 251 96 280 86 311 96 341 89 374 100 405 96 437 111 467 112 495 132 522 148 545 170 563 195 L112 195 Z" fill="#1F4E68" opacity=".22"/>`+
+  `<path d="M112 207 L545 207 542 242 526 263 514 291 494 310 472 327 447 343 423 351 399 337 377 341 354 323 333 327 311 308 289 312 267 294 244 299 222 280 198 280 177 261 157 247 140 226 124 202 Z" fill="#8C3B2B" opacity=".22"/>`+
+  `<path d="M110 177 L124 202 140 226 157 247 177 261 198 280 222 280 244 299 267 294 289 312 311 308 333 327 354 323 377 341 399 337 423 351 447 343 472 327 494 310 514 291 526 263 542 242 551 218 563 195" fill="none" stroke="#8C3B2B" stroke-width="2"/>`+
+  `<path d="M112 206 L545 206" stroke="#8C3B2B" stroke-width="5" stroke-dasharray="12 7"/>`+
+  `<path d="M112 206 L545 206" stroke="#fff" stroke-width="1" stroke-dasharray="3 16"/>`+
+  `<rect x="350" y="184" width="54" height="42" rx="4" fill="#8C3B2B" opacity=".8"/><text x="377" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">MO</text>`+
+  `<rect x="470" y="110" width="66" height="28" rx="6" fill="#1F4E68"/><text x="503" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Maine</text>`+
+  `<text x="430" y="166" font-size="15" font-weight="700" fill="#1F4E68">Free states / territory</text><text x="425" y="252" font-size="15" font-weight="700" fill="#8C3B2B">Slave states / territory</text>`+
+  `<text x="116" y="194" font-size="12" font-weight="700">36°30′ parallel</text><text x="34" y="376" font-size="11" fill="var(--ink2)">Missouri was the exception north of the line; Maine entered as a free state.</text>`
 ),
 colTriangle=sv(330,170,
   `<polygon points="165,22 48,142 282,142" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>`+
